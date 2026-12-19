@@ -1,0 +1,74 @@
+.directory {padding-block:22px var(--section-space);overflow-wrap:anywhere}
+.directory .banner {position:relative;isolation:isolate;overflow:hidden;padding:clamp(36px,4.2vw,68px) 6%;border-radius:32px;color:white;background:linear-gradient(110deg,#182f9d,#3a50dc)}
+.directory .banner>img {position:absolute;inset:0;inset-inline-start:auto;width:46%;height:100%;object-fit:cover;object-position:50% 36%;mask-image:linear-gradient(to right,black 48%,transparent);z-index:-1}
+.directory:dir(ltr) .banner>img {mask-image:linear-gradient(to left,black 48%,transparent)}
+.directory h1 {font-size:clamp(34px,3.8vw,58px);line-height:1.3}
+.directory .banner p {color:white;margin-top:6px;font-size:1.12rem}
+.directory .lookup {display:flex;align-items:center;gap:14px;width:min(58%,590px);background:white;border-radius:38px;margin-top:25px;padding:0 24px;color:var(--green);transition:box-shadow .2s}
+.directory .lookup:focus-within {box-shadow:0 0 0 4px var(--seafoam)}
+.directory input {min-width:0;width:100%;height:62px;font-size:16px;color:var(--ink);outline:none}
+.directory input::placeholder {color:var(--muted)}
+.directory .results {margin:44px 3% 0}
+.directory :is(.result-title,.person,.location,.links,.about article,h2,.verified) {display:flex;align-items:center;gap:12px}
+.directory .result-title,.directory .about article {justify-content:space-between}
+.directory .result-title {padding-bottom:20px;border-bottom:1px solid var(--line)}
+.directory h2 {font-size:clamp(21px,1.8vw,28px)}
+.directory h2 span,.directory h2 svg,.directory .location svg,.directory .person:hover {color:var(--green)}
+.directory .result {display:grid;align-items:center;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:24px;border-bottom:1px solid var(--line);padding:26px 0}
+.directory .links {gap:24px;flex-wrap:wrap}
+.directory .person {gap:20px}
+.directory .location {font-size:.95rem;color:var(--muted)}
+.directory .visit-info {display:grid;gap:9px;min-width:0}
+.directory .availability {display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border-radius:9px;background:#f2f4f9;color:var(--muted);font-size:.89rem}
+.directory .availability.open {background:#e9f9f3;color:#145d54}
+.directory .availability svg {margin-top:2px}
+.directory .available-slot {display:grid;gap:2px}
+.directory .available-slot time {font-size:.97rem;font-weight:600;color:#143c38}
+.directory .available-slot small {opacity:.92}
+.directory svg {flex-shrink:0}
+.directory .empty {text-align:center;padding:60px 0}
+.directory .empty svg {margin:0 auto 18px;color:var(--green)}
+.directory.physician {max-width:1160px}
+.directory.physician .banner {margin-top:24px;display:flex;align-items:center;gap:30px;--symbol:clamp(100px,11vw,158px)}
+.directory.physician h1 {font-size:clamp(30px,3vw,46px)}
+.directory.physician .verified {color:var(--seafoam);margin:0 0 8px;font-size:1rem}
+.directory.physician .btn {margin-inline-start:auto;background:white;color:var(--ink)}
+.directory.physician .btn:hover {background:var(--seafoam)}
+.directory .about {display:grid;grid-template-columns:1fr 1.1fr;gap:7%;margin:56px 3% 0}
+.directory .about h2 {margin-bottom:22px}
+.directory .about p {white-space:pre-line;font-size:1.07rem}
+.directory .about article {padding:22px 0;border-block-end:1px solid var(--line);flex-wrap:wrap}
+.directory .about article:first-of-type {border-top:1px solid var(--line)}
+.directory .about article h3 {font-size:1.14rem}
+@keyframes directory-enter {from{opacity:0;translate:0 18px}}
+@media(prefers-reduced-motion:no-preference){
+  .directory .banner>div,.directory .result,.directory .about section {animation:directory-enter .55s calc(var(--order,0) * 55ms) backwards}
+  .directory .about section:last-child {--order:2}
+}
+@media(max-width:980px){
+  .directory .results {margin-inline:0}
+  .directory .result {grid-template-columns:minmax(0,1fr) auto;gap:12px;--symbol:62px}
+  .directory .visit-info {grid-column:1}
+  .directory .links {grid-column:2;grid-row:1/3}
+  .directory .banner>img {width:40%}
+  .directory .lookup {width:70%}
+}
+@media(max-width:740px){
+  .directory {padding-top:14px}
+  .directory .banner {border-radius:22px;padding:30px 20px}
+  .directory:not(.physician) .banner>div>p {font-size:.95rem;width:62%}
+  .directory .banner>img {width:48%;object-position:34% center;opacity:.75}
+  .directory .lookup {width:100%;padding-inline:14px;gap:8px}
+  .directory input {height:52px}
+  .directory input::placeholder {font-size:13px}
+  .directory .result,.directory .about {display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .directory .links {justify-content:space-between;gap:10px;font-size:.94rem}
+  .directory .btn {gap:8px;padding-inline:16px}
+  .directory.physician .banner {flex-wrap:wrap;gap:16px;--symbol:68px}
+  .directory.physician .banner>div {flex:1;min-width:130px}
+  .directory.physician .btn {width:100%}
+  .directory.physician h1 {font-size:24px}
+  .directory .about {margin:34px 0 0;gap:32px}
+  .directory .results {margin-top:32px}
+  .directory .about h2 {margin-bottom:14px}
+}

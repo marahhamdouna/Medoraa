@@ -1,0 +1,3 @@
+<template>
+	doctors page
+</template>

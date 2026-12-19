@@ -1,0 +1,64 @@
+.patient-area .workspace {--cream:#f2f5ff;max-width:1140px;padding-block:clamp(32px,4vw,70px) var(--section-space)}
+.patient-area .section-heading {gap:18px;flex-wrap:wrap}
+.patient-area .workspace h1 {font-size:clamp(30px,3vw,46px);overflow-wrap:anywhere}
+.patient-area .workspace h1:lang(ar){letter-spacing:normal}
+.patient-area .workspace h2 {font-size:1.4rem}
+.patient-area .workspace [role=status] {background:#e2faf5;color:#115c55;padding:14px 18px;border-radius:12px}
+.patient-area .visits .next {background:#eff3ff;border-radius:24px}
+.patient-area .visits .next .when {background:linear-gradient(135deg,#2133aa,#4059ee)}
+.patient-area .visits .next :is(.caption,small){color:var(--seafoam)}
+.patient-area .visits .controls button:hover {background:#fff1ef;border-radius:24px}
+.patient-area .visits .controls button {color:#a2353d}
+.patient-area .visits .when strong {white-space:nowrap}
+.patient-area .visits .when strong small {font-size:.95rem}
+.patient-area .visits .again {display:flex;margin-top:12px}
+.patient-area .visits h3 a:hover,.patient-area .history summary:hover {color:var(--green)}
+.patient-area .visits .blank {border-color:var(--green);border-radius:12px}
+.patient-area .visits .visit-tabs {margin-block:22px 32px}
+.patient-area .visits .visit-tabs button {font-weight:500}
+.patient-area .visits .visit-tabs small {font-size:.86rem}
+.patient-area .history .filters {display:flex;gap:20px;border-bottom:1px solid var(--line)}
+.patient-area .history .filters button {color:var(--muted);border-bottom:3px solid transparent;padding:12px 0}
+.patient-area .history .filters button[aria-pressed=true] {color:var(--green);border-color:currentColor}
+.patient-area .history aside {padding:24px;background:#f1f5ff;border-radius:24px;align-self:start}
+.patient-area .history aside dl {background:none;border:0;padding:6px 0 10px}
+.patient-area .history .report .body {border-radius:12px;border:none;padding:15px 24px 24px;margin-bottom:18px}
+.patient-area .history .report summary svg {color:var(--green)}
+.patient-area .history .report [dir=auto] {overflow-wrap:anywhere}
+.patient-area .history .report li {background:white;border-radius:12px;padding:18px;border:0;margin:10px 0}
+.patient-area .history .report li strong {font-size:1.07rem}
+.patient-area .history .report h4 {font-weight:600}
+.patient-area .inbox .fresh {background:#f2f5ff}
+.patient-area .inbox article>svg {color:var(--green)}
+.patient-area .inbox .meta button {font-weight:500}
+.patient-area .inbox article:has(button) h3:before {content:"";display:inline-block;width:8px;height:8px;background:var(--green);border-radius:50%;margin-inline-end:10px}
+.patient-area .inbox .links {padding-block:12px;font-weight:500}
+.patient-area .profile form {grid-template-columns:1fr 1fr;gap:24px 6%;align-items:start}
+.patient-area .profile form h2,.patient-area .preferences h2 {margin-bottom:8px}
+.patient-area .profile form :is(input,select,textarea) {border-color:#cbd5eb;border-radius:12px;min-height:50px}
+.patient-area .profile form textarea {min-height:80px}
+.patient-area .profile form :is(p,button) {grid-column:1/-1}
+.patient-area .profile form button {justify-self:start;min-width:200px}
+.patient-area .preferences {margin-top:42px;border-top:1px solid var(--line);padding-block:30px}
+.patient-area .preferences div {display:flex;align-items:center;justify-content:space-between;padding-block:16px;border-bottom:1px solid var(--line)}
+.sheet.studio .panel {background:white}
+@keyframes patient-in {from {opacity:0;translate:0 16px}}
+@media(prefers-reduced-motion:no-preference){
+  .patient-area .workspace :is(.focus-visit,.panes section,.columns,.next,.profile form,.report[open] .body,.inbox article) {animation:patient-in .48s ease-out backwards}
+  .patient-area .panes section:last-child {animation-delay:.13s}
+}
+@media(max-width:900px){
+  .patient-area .visits .visit-tabs {gap:14px;justify-content:space-between}
+  .patient-area .visits .visit-tabs button {font-size:.9rem}
+  .patient-area .profile form {grid-template-columns:minmax(0,1fr)}
+  .patient-area .profile form button {width:100%}
+}
+@media(max-width:600px){
+  .patient-area .visits .visit-tabs {gap:6px}
+  .patient-area .history .report summary time {width:85%;margin:0;font-size:.9rem}
+  .patient-area .history .columns {margin-top:24px}
+  .patient-area .history .report .body {padding-inline:14px}
+  .patient-area .history .filters {gap:14px;font-size:.91rem}
+  .patient-area .workspace .section-heading .btn {font-size:.92rem;padding-inline:16px}
+  .patient-area .workspace .section-heading {gap:12px}
+}

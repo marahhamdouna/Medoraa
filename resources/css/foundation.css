@@ -1,0 +1,56 @@
+/* Shared palette and type for the public site, account screens and Filament. */
+:root {
+  --brand-navy: #111e50;
+  --brand-ink: #131f40;
+  --brand-blue: #3648db;
+  --brand-blue-hover: #2233a8;
+  --brand-mint: #aff9ec;
+  --brand-line: #dce3f0;
+  --brand-surface: #eef3ff;
+  --brand-muted: #4d5e7b;
+  --brand-workspace: #f7f9fd;
+  --ink: #103f37;
+  --green: #08735e;
+  --muted: #496860;
+  --cream: #f8f7ef;
+  --paper: #fffefa;
+  --mint: #e6f1e9;
+  --seafoam: #b8e0cb;
+  --line: #d6e2d9;
+  --brass: #b38342;
+  --danger: #9b362a;
+  --font-latin: Europa, "Alexandria Variable", sans-serif;
+  --font-arabic: "Alexandria Variable", Europa, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: var(--font-latin);
+  --gutter: clamp(20px, 6.4vw, 112px);
+  --measure: 1280px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --section-space: clamp(48px, 6vw, 96px);
+  --radius: 8px;
+  --control: 48px;
+  --motion: 180ms;
+  --title: clamp(30px, 3.5vw, 54px);
+  --section-title: clamp(25px, 2.3vw, 38px);
+}
+:root:lang(ar) { --font-body: var(--font-arabic); }
+@media (max-width: 1120px) { :root { --gutter: 4vw; } }
+@media (max-width: 740px) { :root { --gutter: 5vw; } }
+@media (prefers-reduced-motion: reduce) { :root { --motion: 0ms; } }
+
+
+:is(.symbol,#specialty-list button).cardiologist {--tone:#fff1f3}
+:is(.symbol,#specialty-list button).pediatrician {--tone:#f1eeff}
+:is(.symbol,#specialty-list button).ophthalmologist {--tone:#eff3ff}
+:is(.symbol,#specialty-list button).dermatologist {--tone:#fff3eb}
+:is(.symbol,#specialty-list button).orthopedic {--tone:#e8faf7}
+:is(.symbol,#specialty-list button).neurologist {--tone:#edf1ff}
+:is(.symbol,#specialty-list button).gynecologist {--tone:#fff0ed}
+:is(.symbol,#specialty-list button).psychiatrist {--tone:#ebfaf3}
+:is(.symbol,#specialty-list button).oncologist {--tone:#f8edff}
+:is(.symbol,#specialty-list button).anesthesiologist {--tone:#eaf7ff}

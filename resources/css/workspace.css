@@ -1,0 +1,96 @@
+.skip-link {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  z-index: 50;
+  padding: 10px 16px;
+  background: var(--brand-navy);
+  color: #fff;
+  border-radius: 8px;
+  transform: translateY(-155%);
+}
+.skip-link:focus { transform: translateY(0); }
+.workspace-shell { background: white; }
+.workspace-shell .mast {
+  background: var(--paper);
+  border-block-end: 1px solid var(--brand-line);
+}
+.workspace-shell .mast .bar { min-height: 76px; }
+.workspace-shell main:focus { outline: none; }
+.workspace-shell .fields :is(input:not([type=checkbox]), select, textarea) {
+  border-color: #cbd5eb;
+  border-radius: 10px;
+}
+.workspace-shell :is(.textlink, .language) { text-underline-offset: 4px; }
+.workspace-shell .workspace h1 { color: var(--brand-ink); }
+.workspace-shell .workspace h1:lang(ar) { letter-spacing: normal; }
+.workspace-shell .workspace:is(.inbox, .history) { overflow-wrap: anywhere; }
+
+.doctor-dashboard .overview { --scene:url('/care/story3.webp'); }
+.clinic-desk .branch-hero { --scene:url('/care/story1.webp'); }
+.overview .focus-visit { --scene:url('/care/story2.webp'); }
+.workspace-shell :is(.doctor-dashboard .overview,.branch-hero,.focus-visit)::before {
+  content:""; position:absolute; z-index:-1; inset-block:0; inset-inline-end:0; width:49%;
+  background: linear-gradient(#16298133,#16298133),var(--scene) center 38% / cover;
+  mask-image:linear-gradient(to right,transparent,black 44%);
+}
+.workspace-shell:dir(rtl) :is(.doctor-dashboard .overview,.branch-hero,.focus-visit)::before {
+  mask-image:linear-gradient(to left,transparent,black 44%);
+}
+.workspace-shell .branch-hero:has(.branch-control)::before {opacity:.45}
+@media(max-width:740px){
+  .workspace-shell :is(.doctor-dashboard .overview,.branch-hero,.focus-visit)::before {opacity:.24}
+}
+.workspace-shell .directory .result { background: var(--paper); padding-inline: clamp(10px,2vw,22px); }
+.workspace-shell .directory .results .result:last-of-type { border-end-start-radius: 13px; border-end-end-radius: 13px; }
+.workspace-shell .directory .result:hover { background: #fbfcff; }
+.workspace-shell .directory .results .availability { font-variant-numeric: tabular-nums; }
+.workspace-shell .workspace.profile .fields {
+  padding: clamp(14px,3vw,26px);
+  background: var(--paper);
+  border: 1px solid var(--brand-line);
+  border-radius: 16px;
+}
+.workspace-shell .workspace.profile :is(.portrait-settings,.preferences) { border-radius: 15px; }
+.workspace-shell .verification-grid > section {
+  min-width: 0;
+  padding: clamp(17px,3vw,28px);
+  background: var(--paper);
+  border: 1px solid var(--brand-line);
+  border-radius: 15px;
+}
+.workspace-shell .verification-grid .btn { white-space: normal; }
+.workspace-shell .verification-grid input::file-selector-button {padding:8px;border:0;border-radius:6px;background:var(--brand-surface)}
+.workspace-shell .desk-booking-page .booking-form {background:white;border:1px solid var(--brand-line);border-radius:16px;padding:clamp(15px,2.5vw,25px)}
+.workspace-shell .workspace.inbox article {
+  background: var(--paper);
+  border-inline-start: 3px solid transparent;
+}
+.workspace-shell .workspace.inbox article.fresh {
+  background: var(--brand-surface);
+  border-inline-start-color: var(--brand-blue);
+}
+.workspace-shell .workspace.history .report {
+  background: var(--paper);
+  padding-inline: 12px;
+}
+.workspace-shell .visit-workspace .history { background: var(--brand-surface); border: 1px solid var(--brand-line); }
+.workspace-shell :is(.booking aside, .desk-booking-page .booking-summary) { border: 1px solid var(--brand-line); border-radius: 16px; }
+.workspace-shell .booking :is(.days, .openings) button:not([aria-pressed=true]) { background: var(--paper); }
+.workspace-shell .booking :is(.days, .openings) button[aria-pressed=false]:hover { background: var(--brand-surface); }
+.studio.sheet .screen { background: #111e5099; }
+.studio.sheet .panel { background: #fff; border: 1px solid var(--brand-line); }
+
+@media (max-width: 740px) {
+  .workspace-shell .mast .bar { min-height: 64px; }
+  .workspace-shell .doctor-dashboard .overview { min-height: 0; }
+  .workspace-shell .doctor-dashboard .overview h1 { font-size: clamp(29px,6.2vw,37px); }
+  .workspace-shell .clinic-desk .branch-hero { min-height: 0; }
+  .workspace-shell .clinic-desk .day-tools { flex-wrap: wrap; }
+  .workspace-shell .clinic-desk .day-tools input { max-width: 48%; }
+  .workspace-shell .clinic-desk .desk-filters select { max-width: calc(50% - 4px); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .workspace-shell:not(.still) .directory .result { transition: background .2s; }
+}
+
